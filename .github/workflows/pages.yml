@@ -16,6 +16,8 @@ concurrency:
 
 jobs:
   deploy:
+    # O molde em si não vira site; só os repositórios criados a partir dele.
+    if: github.repository != 'fezupo/boteco-apresentacao'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
